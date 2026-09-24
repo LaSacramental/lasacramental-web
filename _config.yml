@@ -1,0 +1,38 @@
+# ── La Sacramental — Jekyll configuration ──────────────────────────────
+title: "La Sacramental"
+description: "Independent vinyl label in Barcelona reissuing gothic rock, darkwave and deathrock from the 1980s and 1990s. Small, carefully produced pressings."
+url: "https://lasacramental.com"
+baseurl: ""
+og_image: "/og-image.png"
+email: "lasacramental@pm.me"
+lang: "en-GB"
+
+encoding: "utf-8"
+
+# Plugins (whitelist nativa de GitHub Pages / GitHub Actions)
+plugins:
+  - jekyll-sitemap
+
+# Archivos que no deben acabar en el sitio publicado
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor
+  - .github
+  - CLAUDE.md
+
+# Catálogo: cada banda es un documento en _bands/, cada disco en _releases/
+collections:
+  bands:
+    output: true
+    permalink: /catalogue/:name/
+  releases:
+    output: true
+
+# El archivo de verificación de Google es un estático sin front matter: sacarlo del sitemap
+defaults:
+  - scope:
+      path: "google0aa0ddfef5d6a6e8.html"
+    values:
+      sitemap: false

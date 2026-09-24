@@ -1,0 +1,21 @@
+---
+layout: default
+permalink: /catalogue.html
+title: "Catalogue"
+description: "The artists and releases in the La Sacramental catalogue."
+---
+  <main class="page">
+    <span class="section-tag">Catalogue</span>
+
+    <h1>The artists.</h1>
+
+    <section class="catalogue-strip" aria-label="Catalogue">
+      {% assign roster = site.bands | sort: "title" %}
+      {% for b in roster %}
+      <a class="strip-tile" href="{{ b.url | relative_url }}">
+        <img src="{{ b.tile | default: b.releases.first.cover | relative_url }}" alt="{{ b.title }}" loading="lazy">
+        <span class="strip-label">{{ b.title }}</span>
+      </a>
+      {% endfor %}
+    </section>
+  </main>

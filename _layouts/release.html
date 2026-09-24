@@ -1,0 +1,83 @@
+---
+layout: default
+---
+{% assign folder = page.assets_path %}
+{% assign files = site.static_files | where_exp: "f", "f.path contains folder" | sort: "name" %}
+  <main class="release">
+
+    <a class="release-breadcrumb" href="{{ page.band_url | relative_url }}">{{ page.band }}</a>
+    <h1 class="release-title">{{ page.title }}</h1>
+
+    <div class="release-top">
+
+      <!-- Columna izquierda: galería (foto grande + tira de miniaturas) -->
+      <div class="release-gallery" tabindex="0">
+        <div class="gallery-main">
+          <img src="{{ page.cover | relative_url }}" alt="{{ page.title }} — cover">
+        </div>
+
+        <div class="gallery-thumbrow">
+          <button type="button" class="gallery-arrow gallery-prev" aria-label="Previous image">&lsaquo;</button>
+          <div class="gallery-thumbs">
+            <button type="button" class="gallery-thumb" data-full="{{ page.cover | relative_url }}" aria-current="true" aria-label="View cover">
+              <img src="{{ page.cover | relative_url }}" alt="{{ page.title }} — cover" loading="lazy">
+            </button>
+            {% for f in files %}
+              {% assign ext = f.extname | downcase %}
+              {% if ext == ".jpg" or ext == ".jpeg" or ext == ".png" or ext == ".webp" %}
+                {% unless f.path == page.cover %}
+            <button type="button" class="gallery-thumb" data-full="{{ f.path | relative_url }}" aria-label="View photo">
+              <img src="{{ f.path | relative_url }}" alt="{{ page.title }} — photo" loading="lazy">
+            </button>
+                {% endunless %}
+              {% endif %}
+            {% endfor %}
+          </div>
+          <button type="button" class="gallery-arrow gallery-next" aria-label="Next image">&rsaquo;</button>
+        </div>
+      </div>
+
+      <!-- Columna derecha: tracklist + embed de Bandcamp -->
+      <div class="release-side">
+        <ol class="tracklist">
+          {% for track in page.tracklist %}
+          <li><span class="trk-pos">{{ track.pos }}</span><span class="trk-title">{{ track.title }}</span></li>
+          {% endfor %}
+        </ol>
+
+        <div class="release-buy">
+          {% if page.bandcamp_embed and page.bandcamp_embed != "" %}
+          {{ page.bandcamp_embed }}
+          {% else %}
+          <div class="release-embed-placeholder">Bandcamp embed — pending account</div>
+          {% endif %}
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Información del release -->
+    <section class="release-meta">
+      <dl>
+        {% if page.format %}<dt>Format</dt><dd>{{ page.format }}</dd>{% endif %}
+        {% if page.catalogue_number %}<dt>Catalogue no.</dt><dd>{{ page.catalogue_number }}</dd>{% endif %}
+        {% if page.original_release %}<dt>Originally released</dt><dd>{{ page.original_release }}</dd>{% endif %}
+        {% if page.reissue %}<dt>Reissue</dt><dd>{{ page.reissue }}</dd>{% endif %}
+        {% if page.pressing %}<dt>Pressing</dt><dd>{{ page.pressing }}</dd>{% endif %}
+        {% if page.genre %}<dt>Genre</dt><dd>{{ page.genre }}</dd>{% endif %}
+      </dl>
+    </section>
+
+    <!-- Notas editoriales -->
+    <section class="release-notes">
+      {{ content }}
+    </section>
+
+    <!-- Créditos legales -->
+    {% if page.credits %}
+    <section class="release-credits">
+      <p>{{ page.credits }}</p>
+    </section>
+    {% endif %}
+
+  </main>

@@ -1,0 +1,79 @@
+{%- comment -%}
+  Carrusel de fotos de banda.
+  Fuente única: /assets/catalogue/<slug>/fotos/
+  Configuración por variante en el front matter de la banda:
+
+    carousel:
+      home:
+        fixed:   [a.jpg, b.jpg]   # siempre visibles, primero y en este orden
+        exclude: [c.jpg]          # nunca en esta variante
+        nolabel: [a.jpg]          # sin rótulo superpuesto (arte que ya lleva texto)
+        random:  3                # cuántas más al azar (número o "all")
+      band:
+        random: all
+
+  Sin bloque `carousel` se muestran todas las fotos en orden alfabético.
+{%- endcomment -%}
+
+{%- assign base = '/assets/catalogue/' | append: include.band.slug | append: '/fotos/' -%}
+{%- assign files = site.static_files | where_exp: "f", "f.path contains base" | sort: "name" -%}
+{%- assign none = "" | split: "," -%}
+{%- assign cfg = include.band.carousel[include.variant] -%}
+{%- assign fixed = cfg.fixed | default: none -%}
+{%- assign skip = cfg.exclude | default: none -%}
+{%- assign nolabel = cfg.nolabel | default: none -%}
+
+{%- comment -%}
+  Nombres realmente presentes en disco. Solo imágenes: la carpeta se lee entera, así que
+  sin este filtro un Thumbs.db o un .psd se convertiría en un slide con la imagen rota.
+  Mismas extensiones que la galería de _layouts/release.html.
+{%- endcomment -%}
+{%- assign names = "" -%}
+{%- for f in files -%}
+  {%- assign ext = f.extname | downcase -%}
+  {%- if ext == ".jpg" or ext == ".jpeg" or ext == ".png" or ext == ".webp" -%}
+    {%- assign names = names | append: f.name | append: "|" -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign names = names | split: "|" -%}
+
+{%- comment -%} Orden final: las fijas primero (en el orden del front matter), luego el resto {%- endcomment -%}
+{%- assign ordered = "" -%}
+{%- for n in fixed -%}
+  {%- if names contains n -%}{%- assign ordered = ordered | append: n | append: "|" -%}{%- endif -%}
+{%- endfor -%}
+{%- for n in names -%}
+  {%- unless fixed contains n or skip contains n -%}
+    {%- assign ordered = ordered | append: n | append: "|" -%}
+  {%- endunless -%}
+{%- endfor -%}
+{%- assign ordered = ordered | split: "|" -%}
+
+{%- comment -%} El anuncio se pinta sobre la primera foto fija de la portada {%- endcomment -%}
+{%- assign announce_on = "" -%}
+{%- if include.variant == 'home' and include.band.announcement -%}
+  {%- assign announce_on = fixed[0] -%}
+{%- endif -%}
+
+<div class="carousel carousel--{{ include.variant }}"{% if cfg.random %} data-random="{{ cfg.random }}"{% endif %}>
+  <button type="button" class="carousel-arrow carousel-prev" aria-label="Previous photo">&lsaquo;</button>
+  <div class="carousel-viewport">
+    <div class="carousel-track">
+      {%- for n in ordered %}
+      {%- assign is_fixed = false -%}{%- if fixed contains n -%}{%- assign is_fixed = true -%}{%- endif -%}
+      {%- assign is_ann = false -%}{%- if announce_on != "" and n == announce_on -%}{%- assign is_ann = true -%}{%- endif -%}
+      {%- if is_ann %}{% assign slide_alt = include.band.title | append: ': ' | append: include.band.announcement %}{% else %}{% assign slide_alt = include.band.title %}{% endif -%}
+      <div class="carousel-slide"{% if is_fixed %} data-fixed="true"{% endif %}>
+        {% if include.variant == 'home' %}<a class="carousel-link" href="{{ include.band.url | relative_url }}">{% endif %}
+        <figure class="carousel-fig">
+          <img src="{{ base | append: n | relative_url }}" alt="{{ slide_alt }}"{% if forloop.first %} loading="eager" fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+          {% unless nolabel contains n %}<figcaption class="carousel-label">{{ include.band.title }}{% if is_ann %}<span class="carousel-announcement">{{ include.band.announcement }}</span>{% endif %}</figcaption>{% endunless %}
+        </figure>
+        {% if include.variant == 'home' %}</a>{% endif %}
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+  <button type="button" class="carousel-arrow carousel-next" aria-label="Next photo">&rsaquo;</button>
+  <div class="carousel-dots"></div>
+</div>

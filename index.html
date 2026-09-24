@@ -1,0 +1,28 @@
+---
+layout: default
+permalink: /
+title: "La Sacramental · Independent vinyl label, Barcelona"
+description: "Independent vinyl label in Barcelona reissuing gothic rock, darkwave and deathrock from the 1980s and 1990s. Small, carefully produced pressings."
+schema: organization
+home: true
+---
+  <main class="home">
+    {% assign featured = site.bands | where: "featured", true | first %}
+    {% if featured %}
+      {% include carousel.html band=featured variant="home" %}
+    {% endif %}
+
+    <h1 class="home-tagline">Vinyl reissues of gothic rock, darkwave and deathrock from the 1980s and 1990s.</h1>
+
+    <section class="catalogue-strip" aria-label="Releases">
+      {% assign discs = site.releases | sort: "catalogue_number" %}
+      {% for r in discs %}
+      <a class="strip-tile" href="{{ r.url | relative_url }}">
+        <img src="{{ r.cover | relative_url }}" alt="{{ r.band }}: {{ r.title }}" loading="lazy">
+        <span class="strip-label">{{ r.band }}</span>
+        <span class="strip-title">{{ r.title }}</span>
+        {% if r.catalogue_number %}<span class="strip-cat">{{ r.catalogue_number }}</span>{% endif %}
+      </a>
+      {% endfor %}
+    </section>
+  </main>

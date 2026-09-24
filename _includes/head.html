@@ -1,0 +1,42 @@
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{%- comment -%}
+  Título de pestaña construido una sola vez: "Página · La Sacramental".
+  Los discos añaden la banda; la portada lleva su título completo en el front matter.
+{%- endcomment -%}
+{%- assign full_title = page.title -%}
+{%- if page.band -%}{%- assign full_title = full_title | append: " · " | append: page.band -%}{%- endif -%}
+{%- unless page.home -%}{%- assign full_title = full_title | append: " · " | append: site.title -%}{%- endunless %}
+  <title>{{ full_title }}</title>
+  <meta name="description" content="{{ page.description }}">
+  {% if page.noindex %}<meta name="robots" content="noindex">
+  {% endif %}<link rel="canonical" href="{{ page.url | absolute_url }}">
+{% unless page.noindex %}
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{{ full_title }}">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ page.image | default: site.og_image | absolute_url }}">
+{%- unless page.image %}
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+{%- endunless %}
+  <meta property="og:locale" content="en_GB">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ full_title }}">
+  <meta name="twitter:description" content="{{ page.description }}">
+  <meta name="twitter:image" content="{{ page.image | default: site.og_image | absolute_url }}">
+{% endunless %}
+  <!-- CSS -->
+  <link rel="stylesheet" href="/style.css">
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+{% if page.schema == "organization" %}
+{% include schema-organization.html %}{% endif %}

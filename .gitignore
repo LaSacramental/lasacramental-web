@@ -1,0 +1,7 @@
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+
+# Notas internas de trabajo: no publicar en el repo (es público)
+CLAUDE.md

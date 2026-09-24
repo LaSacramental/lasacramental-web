@@ -1,0 +1,47 @@
+---
+layout: default
+---
+  <main class="band">
+    <a class="band-breadcrumb" href="/catalogue.html">Catalogue</a>
+    <h1 class="band-title">{{ page.title }}</h1>
+
+    <div class="band-top">
+      <div class="band-carousel">
+        {% include carousel.html band=page variant="band" %}
+
+        {% if page.website or page.facebook %}
+        <div class="band-links">
+          {% if page.website %}
+          <a href="{{ page.website }}" target="_blank" rel="noopener" aria-label="{{ page.title }} website">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </a>
+          {% endif %}
+          {% if page.facebook %}
+          <a href="{{ page.facebook }}" target="_blank" rel="noopener" aria-label="{{ page.title }} on Facebook">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+            </svg>
+          </a>
+          {% endif %}
+        </div>
+        {% endif %}
+      </div>
+      <div class="band-releases">
+        {% for r in page.releases %}
+        <a class="band-cover" href="{{ page.url | append: r.slug | append: '/' | relative_url }}">
+          <img src="{{ r.cover | relative_url }}" alt="{{ r.title }}" loading="lazy">
+          <span class="band-cover-title">{{ r.title }}</span>
+          <span class="band-cover-cta">View release &rarr;</span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="band-text">
+      {{ content }}
+    </div>
+  </main>

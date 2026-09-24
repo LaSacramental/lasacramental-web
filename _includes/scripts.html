@@ -1,0 +1,130 @@
+  <script>
+    (function() {
+      const nav = document.querySelector('nav');
+      const toggle = document.querySelector('.nav-toggle');
+      if (!nav || !toggle) return;
+
+      function setOpen(open) {
+        nav.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.textContent = open ? 'Close' : 'Menu';
+      }
+
+      toggle.addEventListener('click', function() {
+        setOpen(!nav.classList.contains('is-open'));
+      });
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+          setOpen(false);
+          toggle.focus();
+        }
+      });
+    })();
+  </script>
+
+  <script data-goatcounter="https://lasacramental.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+  <script>
+    (function() {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+      document.querySelectorAll('.carousel').forEach(function(car){
+        const track = car.querySelector('.carousel-track');
+        let slides = Array.from(car.querySelectorAll('.carousel-slide'));
+        if (!slides.length) return;
+
+        // Las fijas ya vienen primero desde Liquid y se quedan donde están.
+        // El resto se baraja: decide qué fotos salen y en qué orden.
+        const raw = car.getAttribute('data-random');
+        if (raw) {
+          const fixed = slides.filter(s => s.hasAttribute('data-fixed'));
+          const rest  = slides.filter(s => !s.hasAttribute('data-fixed'));
+          const n     = raw === 'all' ? rest.length : parseInt(raw, 10);
+          const take  = isNaN(n) ? rest.length : Math.min(Math.max(n, 0), rest.length);
+          const picked = shuffle(rest.slice()).slice(0, take);
+          rest.forEach(s => { if (picked.indexOf(s) === -1) s.remove(); });
+          picked.forEach(s => track.appendChild(s));
+          slides = fixed.concat(picked);
+          if (!slides.length) return;
+        }
+
+        // Tras barajar, la primera foto puede no ser la que priorizó Liquid.
+        const firstImg = slides[0].querySelector('img');
+        if (firstImg) { firstImg.loading = 'eager'; firstImg.fetchPriority = 'high'; }
+
+        if (reduce) track.style.transition = 'none';
+
+        const dotsWrap = car.querySelector('.carousel-dots');
+        let idx = 0;
+        slides.forEach(function(s, i){
+          const d = document.createElement('button');
+          d.type = 'button';
+          d.className = 'carousel-dot';
+          d.setAttribute('aria-label', 'Photo ' + (i + 1));
+          d.addEventListener('click', function(){ go(i); });
+          dotsWrap.appendChild(d);
+        });
+        const dots = Array.from(dotsWrap.children);
+        const single = slides.length < 2;
+        if (single) {
+          car.querySelectorAll('.carousel-arrow').forEach(b => b.style.display = 'none');
+          dotsWrap.style.display = 'none';
+        }
+
+        function go(i){
+          idx = (i + slides.length) % slides.length;
+          track.style.transform = 'translateX(' + (-idx * 100) + '%)';
+          dots.forEach((d, k) => d.setAttribute('aria-current', k === idx ? 'true' : 'false'));
+        }
+        car.querySelector('.carousel-prev').addEventListener('click', () => go(idx - 1));
+        car.querySelector('.carousel-next').addEventListener('click', () => go(idx + 1));
+        car.addEventListener('keydown', function(e){
+          if (e.key === 'ArrowLeft')  { go(idx - 1); }
+          if (e.key === 'ArrowRight') { go(idx + 1); }
+        });
+        go(0);
+      });
+    })();
+  </script>
+
+  <script>
+    (function() {
+      document.querySelectorAll('.release-gallery').forEach(function(g){
+        const main   = g.querySelector('.gallery-main img');
+        const thumbs = Array.from(g.querySelectorAll('.gallery-thumb'));
+        if (!main || !thumbs.length) return;
+
+        let idx = 0;
+        function select(i){
+          idx = (i + thumbs.length) % thumbs.length;
+          const full = thumbs[idx].getAttribute('data-full');
+          if (full) main.setAttribute('src', full);
+          thumbs.forEach(function(t, k){ t.setAttribute('aria-current', k === idx ? 'true' : 'false'); });
+          thumbs[idx].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        }
+
+        thumbs.forEach(function(t, i){ t.addEventListener('click', function(){ select(i); }); });
+
+        const prev = g.querySelector('.gallery-prev');
+        const next = g.querySelector('.gallery-next');
+        if (prev) prev.addEventListener('click', function(){ select(idx - 1); });
+        if (next) next.addEventListener('click', function(){ select(idx + 1); });
+
+        g.addEventListener('keydown', function(e){
+          if (e.key === 'ArrowLeft')  { select(idx - 1); }
+          if (e.key === 'ArrowRight') { select(idx + 1); }
+        });
+
+        // Una sola foto: ocultar tira de miniaturas y flechas
+        if (thumbs.length < 2) {
+          g.querySelectorAll('.gallery-arrow').forEach(function(b){ b.style.display = 'none'; });
+          const ts = g.querySelector('.gallery-thumbs'); if (ts) ts.style.display = 'none';
+        }
+
+        select(0);
+      });
+    })();
+  </script>
