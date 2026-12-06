@@ -1,0 +1,46 @@
+---
+layout: default
+---
+{%- comment -%}
+  Una parte de una entrevista. La banda se busca por band_slug y aporta el bloque
+  interview: (byline, dek). Las partes hermanas se ordenan por part.
+  coming_soon: true en el front matter pinta solo la cabecera y un aviso de "Coming soon"
+  (para anunciar una parte antes de publicarla; con noindex y sitemap: false).
+{%- endcomment -%}
+{%- assign band = site.bands | where: "slug", page.band_slug | first -%}
+{%- assign parts = site.interviews | where: "band_slug", page.band_slug | sort: "part" -%}
+  <main class="iv">
+    <a class="band-breadcrumb" href="{{ band.url | append: '#interview' | relative_url }}">{{ band.title }} · Interview</a>
+
+    <header class="iv-head{% if page.photo %} iv-head--photo{% endif %}">
+      <div class="iv-head-text">
+        <p class="iv-part-label">{{ page.part_label }}</p>
+        <h1 class="iv-title">{{ page.title_html | default: page.title }}</h1>
+        {% if page.part == 1 and band.interview.dek %}<p class="iv-dek">{{ band.interview.dek }}</p>{% endif %}
+        <p class="iv-byline">{{ band.interview.byline }}</p>
+      </div>
+      {% if page.photo %}
+      <figure class="iv-fig iv-head-photo">
+        <a href="{{ page.photo.src | relative_url }}"><img src="{{ page.photo.src | relative_url }}" alt="{{ page.photo.alt }}" width="{{ page.photo.width }}" height="{{ page.photo.height }}"></a>
+        <figcaption>{{ page.photo.caption }}</figcaption>
+      </figure>
+      {% endif %}
+    </header>
+
+    {% if page.coming_soon %}
+    <p class="iv-soon">Coming soon. {{ page.part_label }} of the interview will be published here shortly. In the meantime, <a href="{{ parts.first.url | relative_url }}">start with {{ parts.first.part_label }}</a>.</p>
+    {% else %}
+    <div class="iv-body">
+{{ content }}
+    </div>
+    {% endif %}
+
+    <div class="iv-parts" role="navigation" aria-label="Interview parts">
+      {% for p in parts %}
+      <a href="{{ p.url | relative_url }}"{% if p.url == page.url %} aria-current="page"{% endif %}>
+        <span class="iv-parts-label">{{ p.part_label }}</span>
+        <span class="iv-parts-title">{{ p.title_html | default: p.title }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </main>

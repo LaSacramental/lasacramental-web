@@ -34,8 +34,10 @@ layout: default
         {% for r in page.releases %}
         <a class="band-cover" href="{{ page.url | append: r.slug | append: '/' | relative_url }}">
           <img src="{{ r.cover | relative_url }}" alt="{{ r.title }}" loading="lazy">
-          <span class="band-cover-title">{{ r.title }}</span>
-          <span class="band-cover-cta">View release &rarr;</span>
+          <span class="band-cover-meta">
+            <span class="band-cover-title">{{ r.title }}</span>
+            <span class="band-cover-cta">View release &rarr;</span>
+          </span>
         </a>
         {% endfor %}
       </div>

@@ -29,6 +29,9 @@ collections:
     permalink: /catalogue/:name/
   releases:
     output: true
+  # Entrevistas: un documento por parte, permalink en cada archivo
+  interviews:
+    output: true
 
 # El archivo de verificación de Google es un estático sin front matter: sacarlo del sitemap
 defaults:

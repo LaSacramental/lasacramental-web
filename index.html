@@ -7,10 +7,7 @@ schema: organization
 home: true
 ---
   <main class="home">
-    {% assign featured = site.bands | where: "featured", true | first %}
-    {% if featured %}
-      {% include carousel.html band=featured variant="home" %}
-    {% endif %}
+    {% include carousel.html bands=site.bands variant="home" %}
 
     <h1 class="home-tagline">Vinyl reissues of gothic rock, darkwave and deathrock from the 1980s and 1990s.</h1>
 

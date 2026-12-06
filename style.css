@@ -652,6 +652,14 @@ footer a:hover { color: #ddd8cc; }
 .band-cover:hover img { opacity: 0.85; }
 .band-cover-title { display: block; margin-top: 0.6rem; font-family: var(--font-display); font-style: italic; font-size: 1rem; color: var(--text); }
 .band-cover-cta { display: block; margin-top: 0.2rem; font-family: var(--font-body); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
+/* Foto y carátula centradas entre sí: el pie de la carátula (si es la única) y los
+   iconos bajo el carrusel cuelgan fuera del cálculo de altura de su columna */
+@media (min-width: 641px) {
+  .band-carousel { position: relative; }
+  .band-links { position: absolute; top: 100%; left: 0; }
+  .band-cover:only-child { position: relative; }
+  .band-cover:only-child .band-cover-meta { position: absolute; top: 100%; left: 0; right: 0; }
+}
 .band-text { max-width: 680px; }
 .provisional { font-family: var(--font-body); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--bg); background: var(--accent); display: inline-block; padding: 0.3rem 0.7rem; margin-bottom: 2rem; }
 .interview-q { font-family: var(--font-display); font-style: italic; font-size: 1.15rem; color: var(--text); margin-top: 1.8rem; margin-bottom: 0.4rem; }
@@ -761,3 +769,157 @@ footer a:hover { color: #ddd8cc; }
   .release-meta dl { grid-template-columns: 1fr; gap: 0.15rem 0; }
   .release-meta dd { margin-bottom: 0.75rem; }
 }
+
+/* ══ Entrevista (una página por parte) ══════════════ */
+.iv { flex: 1; max-width: 980px; width: 100%; margin: 0 auto; padding: 10rem 2rem 6rem; }
+
+.iv-head { margin-bottom: 3.5rem; }
+.iv-part-label, .iv-parts-label, .iv-panel-kicker {
+  font-family: var(--font-body); font-weight: 400;
+  font-size: 0.65rem; letter-spacing: 0.35em; text-transform: uppercase;
+  color: var(--accent);
+}
+.iv-part-label { margin: 1.5rem 0 0.5rem; }
+.iv-title { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.1; margin-bottom: 0; }
+.iv-title::after { content: ''; display: block; width: 6rem; height: 2px; margin-top: 1.4rem; background: var(--text); }
+.iv-dek {
+  max-width: 34rem; margin: 2rem 0 0;
+  font-family: var(--font-display); font-style: italic; font-size: 1.3rem; line-height: 1.5;
+  color: var(--text);
+}
+.iv-byline { margin: 1.5rem 0 0; font-size: 0.8rem; letter-spacing: 0.05em; color: var(--text-muted); }
+
+/* Fila: texto principal + columna lateral (paneles, citas) */
+.iv-row { display: grid; grid-template-columns: minmax(0, 1fr) 16.5rem; gap: 3rem; align-items: start; margin-bottom: 2.5rem; }
+.iv-main { grid-column: 1; }
+.iv-side { display: flex; flex-direction: column; gap: 2.5rem; }
+.iv-side--offset { padding-top: 7rem; }
+
+/* Pregunta y respuesta */
+.iv-qa { margin-bottom: 2.25rem; }
+.iv-qa:last-child { margin-bottom: 0; }
+.iv-q {
+  font-family: var(--font-body); font-weight: 400;
+  font-size: 0.92rem; line-height: 1.55; letter-spacing: 0.01em;
+  color: var(--text); margin: 0 0 0.8rem;
+}
+.iv-q::before {
+  content: ''; display: inline-block; width: 1.4rem; height: 1px;
+  margin-right: 0.65rem; vertical-align: 0.3em; background: var(--accent);
+}
+.iv-q em { font-style: italic; }
+.iv-qa p {
+  font-family: var(--font-display); font-size: 1.2rem; line-height: 1.65;
+  color: var(--text); text-align: justify; hyphens: auto; margin-bottom: 0.9rem;
+}
+.iv-qa p:last-child { margin-bottom: 0; }
+/* Quién responde (Lydia, Rod): versalitas al arranque de la respuesta */
+.iv-who {
+  font-family: var(--font-body); font-weight: 400; font-style: normal;
+  font-size: 0.62rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--accent); margin-right: 0.6rem; vertical-align: 0.15em; white-space: nowrap;
+}
+
+/* Respuesta pendiente: solo en local, ver _includes/interview-pending.html */
+.iv-pending {
+  border: 1px dashed var(--text-muted); padding: 1rem 1.25rem;
+  font-style: italic; font-size: 0.85rem; color: var(--text-muted);
+}
+
+/* Paneles de Iyan Reed */
+.iv-panel { border-top: 2px solid var(--text); padding-top: 0.9rem; }
+.iv-panel p { font-size: 0.8rem; line-height: 1.6; margin-bottom: 0.7rem; }
+.iv-panel em { font-style: italic; color: var(--text); }
+.iv-panel .iv-panel-kicker { font-size: 0.6rem; margin-bottom: 0.2rem; }
+.iv-panel .iv-panel-title {
+  font-family: var(--font-display); font-style: italic; font-size: 1.3rem; line-height: 1.25;
+  color: var(--text); margin-bottom: 0.7rem;
+}
+.iv-panel .iv-panel-title--sub { font-size: 1.1rem; margin-top: 1.4rem; }
+.iv-panel .iv-sig { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.9rem; }
+.iv-panel .iv-sig:last-child { margin-bottom: 0; }
+.iv-sig a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; transition: color 0.3s; }
+.iv-sig a:hover { color: var(--accent); }
+
+.iv-panel--wide {
+  border-top: none; background: rgba(200, 185, 154, 0.07);
+  padding: 1.75rem 1.75rem 1.5rem; margin: 0 0 3rem;
+  columns: 2; column-gap: 2.5rem;
+}
+.iv-panel--wide .iv-panel-kicker,
+.iv-panel--wide .iv-panel-title { column-span: all; }
+.iv-panel--wide .iv-sig { break-before: avoid; }
+
+/* Citas destacadas */
+.iv-pull { border-left: 1px solid var(--accent); padding-left: 1.1rem; }
+.iv-pull p {
+  font-family: var(--font-display); font-style: italic; font-size: 1.55rem; line-height: 1.3;
+  color: var(--text); margin: 0;
+}
+.iv-pull cite { display: block; font-style: normal; margin-top: 0.7rem; font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); }
+
+/* Imágenes */
+.iv-fig { margin: 0; }
+.iv-fig a { display: block; line-height: 0; }
+.iv-fig img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); transition: opacity 0.3s; }
+.iv-fig a:hover img { opacity: 0.85; }
+.iv-fig figcaption { margin-top: 0.5rem; font-size: 0.72rem; font-style: italic; line-height: 1.5; color: var(--text-muted); }
+.iv-fig--wide { margin: 0 0 3rem; }
+/* Nombres artísticos bajo el inserto de All Hallows Eve */
+.iv-cast {
+  list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem 2rem; margin: 0.9rem 0 0;
+  font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text);
+}
+
+/* Galería: columnas proporcionales a cada foto para que salgan a la misma altura */
+.iv-gallery { display: flex; gap: 1rem; margin: 0 0 3rem; }
+.iv-gallery .iv-fig { flex: var(--ratio, 1) 1 0; min-width: 0; }
+.iv-gallery img { aspect-ratio: var(--ratio, 1); object-fit: cover; }
+
+/* Navegación entre partes (pie del PDF) */
+.iv-parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--accent); }
+.iv-parts a { display: block; text-decoration: none; color: var(--text-muted); transition: color 0.3s; }
+.iv-parts a:hover { color: var(--text); }
+.iv-parts-label { display: block; }
+.iv-parts-title { display: block; margin-top: 0.2rem; font-family: var(--font-display); font-size: 1.1rem; line-height: 1.3; }
+.iv-parts a[aria-current="page"] { color: var(--text); pointer-events: none; }
+.iv-parts a[aria-current="page"] .iv-parts-title::after { content: ''; display: block; width: 2rem; height: 1px; margin-top: 0.5rem; background: var(--accent); }
+
+/* Índice en la página de banda */
+.iv-index { margin-top: 1rem; }
+.iv-index-dek { font-family: var(--font-display); font-style: italic; font-size: 1.2rem; line-height: 1.5; color: var(--text); margin-bottom: 0.5rem; }
+.iv-index .iv-byline { margin-top: 0; }
+.iv-index-list { list-style: none; margin-top: 1.75rem; border-top: 1px solid var(--rule); }
+.iv-index-list li { border-bottom: 1px solid var(--rule); }
+.iv-index-list a { display: flex; align-items: baseline; gap: 1.5rem; padding: 0.9rem 0; text-decoration: none; }
+.iv-index-list .iv-parts-label { flex: none; min-width: 6.5rem; }
+.iv-index-title { font-family: var(--font-display); font-size: 1.35rem; color: var(--text); transition: color 0.3s; }
+.iv-index-list a:hover .iv-index-title { color: var(--accent); }
+
+@media (max-width: 800px) {
+  .iv-row { grid-template-columns: 1fr; gap: 2rem; }
+  .iv-side--offset { padding-top: 0; }
+  .iv-panel--wide { columns: 1; }
+}
+
+@media (max-width: 640px) {
+  .iv { padding: 7rem 1.25rem 4rem; }
+  .iv-qa p { font-size: 1.1rem; text-align: left; }
+  .iv-gallery { flex-direction: column; }
+  .iv-parts { grid-template-columns: 1fr; gap: 1rem; }
+  .iv-index-list a { flex-direction: column; gap: 0.2rem; }
+}
+
+/* Parte anunciada pero aún sin publicar (coming_soon: true) */
+.iv-soon { font-family: var(--font-display); font-style: italic; font-size: 1.15rem; color: var(--text-muted); max-width: 38rem; }
+.iv-soon a { color: var(--text); }
+
+/* Foto de apertura de cada parte, en la columna lateral junto al título */
+.iv-head--photo { display: grid; grid-template-columns: minmax(0, 1fr) 16.5rem; gap: 3rem; align-items: end; }
+.iv-side .iv-fig + .iv-fig { margin-top: -1rem; }
+
+@media (max-width: 800px) {
+  .iv-head--photo { grid-template-columns: 1fr; gap: 2rem; }
+  .iv-head-photo { max-width: 22rem; }
+}
+.iv-pending--photo { margin-top: 3rem; padding: 4rem 1.25rem; text-align: center; }

@@ -1,0 +1,24 @@
+{%- comment -%}
+  Índice de la entrevista en la página de banda: {% include interview-index.html band=page %}
+  Si no hay partes publicadas, muestra la línea de "Coming soon" del front matter.
+{%- endcomment -%}
+{%- assign parts = site.interviews | where: "band_slug", include.band.slug | sort: "part" -%}
+{%- assign iv = include.band.interview -%}
+{% if parts.size > 0 %}
+<div class="iv-index">
+  {% if iv.dek %}<p class="iv-index-dek">{{ iv.dek }}</p>{% endif %}
+  <p class="iv-byline">{{ iv.byline }}</p>
+  <ol class="iv-index-list">
+    {% for p in parts %}
+    <li>
+      <a href="{{ p.url | relative_url }}">
+        <span class="iv-parts-label">{{ p.part_label }}</span>
+        <span class="iv-index-title">{{ p.title_html | default: p.title }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+</div>
+{% elsif iv.soon %}
+<p class="interview-soon">{{ iv.soon }}</p>
+{% endif %}

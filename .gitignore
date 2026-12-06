@@ -5,3 +5,9 @@ _site/
 
 # Notas internas de trabajo: no publicar en el repo (es público)
 CLAUDE.md
+
+# Configuración local de Claude Code
+.claude/
+
+# Borradores de contenido aún no publicado
+_borradores/

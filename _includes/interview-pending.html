@@ -1,0 +1,11 @@
+{%- comment -%}
+  Pregunta sin respuesta todavía. Solo se pinta en local (jekyll serve); en el build de
+  producción (JEKYLL_ENV=production) desaparece entera, pregunta incluida.
+  Uso: {% include interview-pending.html q="Pregunta" note="Qué falta" %}
+{%- endcomment -%}
+{% if jekyll.environment != "production" %}
+<div class="iv-qa">
+<h3 class="iv-q">{{ include.q }}</h3>
+<div class="iv-pending">{{ include.note }}</div>
+</div>
+{% endif %}

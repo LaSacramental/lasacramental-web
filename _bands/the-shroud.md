@@ -3,7 +3,7 @@ layout: band
 slug: the-shroud
 title: "The Shroud"
 permalink: /catalogue/the-shroud/
-featured: true
+home_order: 1                    # orden en el carrusel de portada
 tile: /assets/catalogue/the-shroud/fotos/bandnmlr.jpg
 description: "The Shroud: darkwave and deathrock. Drowning Dreams (1991–92), reissued by La Sacramental."
 image: /assets/catalogue/the-shroud/drowning-dreams/cover-ls001.jpg
@@ -11,17 +11,27 @@ website: https://www.theshroud.com
 facebook: https://www.facebook.com/profile.php?id=100063900422140
 carousel:
   home:
+    # Preventa: para anunciarla, cambiar arte-ls001.jpg por arte-ls001-preorder.jpg (o la
+    # versión B, arte-ls001-preorder-b.jpg) en fixed y nolabel, y en exclude cambiar esa por
+    # arte-ls001.jpg (y al revés para volver atrás). El enlace a Bandcamp va solo (links).
     fixed: [arte-ls001.jpg]
     nolabel: [arte-ls001.jpg]   # el arte ya lleva su propia tipografía
-    exclude: [bandmrl.jpg, bandnmlr.jpg, lydbrickwall.jpg, lydhatnsring.jpg, lydrodmike.jpg]
+    exclude: [arte-ls001-preorder.jpg, arte-ls001-preorder-b.jpg, bandmrl.jpg, bandnmlr.jpg, lydbrickwall.jpg, lydhatnsring.jpg, lydrodmike.jpg]
     random: 7
+    links:                      # solo actúa cuando la imagen de preventa está en fixed
+      arte-ls001-preorder.jpg: https://lasacramental.bandcamp.com
+      arte-ls001-preorder-b.jpg: https://lasacramental.bandcamp.com
   band:
-    exclude: [arte-ls001.jpg]   # es carátula de disco, no foto de banda
+    exclude: [arte-ls001.jpg, arte-ls001-preorder.jpg, arte-ls001-preorder-b.jpg]   # arte de disco, no foto de banda
     random: 10
 releases:
   - title: "Drowning Dreams"
     slug: drowning-dreams
     cover: /assets/catalogue/the-shroud/drowning-dreams/cover-ls001.jpg
+interview:
+  byline: "Lydia Fortner and Rod Walker, interviewed by Iyan Reed and La Sacramental"
+  dek: "From The Shroudettes in a Fresno apartment to <em>Drowning Dreams</em> (1991/92): how a goth band was built so that Fresno would have a reason to go out at night."
+  soon: "Coming soon: an interview with Lydia Fortner and Rod Walker of The Shroud, by Iyan Reed and La Sacramental."
 ---
 
 ## Biography
@@ -62,5 +72,4 @@ involvement at every step. The beginning of a sound worth preserving.
 
 ## Interview
 
-<p class="interview-soon">Coming soon: an interview with Lydia Fortner of The Shroud, by Iyan Reed
-and La Sacramental.</p>
+{% include interview-index.html band=page %}
