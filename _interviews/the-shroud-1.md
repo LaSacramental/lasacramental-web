@@ -7,7 +7,7 @@ part_label: "Part One"
 title: "Where did it all begin?"
 permalink: /catalogue/the-shroud/interview/part-one/
 description: "Lydia Fortner and Rod Walker on The Shroudettes, the Tower District scene, the Wilson Theatre and how The Shroud got its first press feature. Interview by Iyan Reed and La Sacramental."
-image: /assets/catalogue/the-shroud/interview/propaganda-19-cover.jpg
+image: /assets/catalogue/the-shroud/interview/lydia-shroudettes-lace.jpg
 photo:
   src: /assets/catalogue/the-shroud/interview/lydia-shroudettes-lace.jpg
   width: 2000
