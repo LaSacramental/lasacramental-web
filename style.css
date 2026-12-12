@@ -643,6 +643,16 @@ footer a:hover { color: #ddd8cc; }
 .strip-tile:hover .strip-title { color: var(--accent); }
 .strip-cat { display: block; margin-top: 0.25rem; text-align: center; font-family: var(--font-body); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
 
+/* Noticias de portada (_data/news.yml): bloque breve de texto bajo la tira de discos */
+.home-news { max-width: 640px; margin: 4.5rem auto 0; padding: 0 2rem; }
+.home-news-title { text-align: center; font-family: var(--font-body); font-weight: 400; font-size: 0.65rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--accent); margin: 0 0 1.6rem; }
+.home-news-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule); }
+.home-news-item { padding: 1.1rem 0; border-bottom: 1px solid var(--rule); }
+.home-news-date { display: block; font-family: var(--font-body); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.35rem; }
+.home-news-text { font-family: var(--font-display); font-size: 1.05rem; line-height: 1.5; color: var(--text); margin: 0; }
+.home-news-text a { font-family: var(--font-body); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); text-decoration: none; white-space: nowrap; margin-left: 0.4rem; transition: color 0.3s; }
+.home-news-text a:hover { color: var(--text); }
+
 /* ══ Página de banda ════════════════════════════════ */
 .band { flex: 1; max-width: 980px; width: 100%; margin: 0 auto; padding: 10rem 2rem 6rem; }
 .band-top { display: grid; grid-template-columns: minmax(0,2fr) minmax(0,1fr); gap: 2rem; align-items: center; margin-bottom: 3.5rem; }
@@ -679,6 +689,7 @@ footer a:hover { color: #ddd8cc; }
   .carousel { column-gap: 0.4rem; }
   .carousel-arrow { width: 36px; height: 36px; font-size: 1.1rem; }
   .strip-tile { width: 160px; }
+  .home-news { margin-top: 3.5rem; padding: 0; }
 }
 
 /* ══ Página de disco (release) ══════════════════════ */

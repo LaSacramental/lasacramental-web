@@ -22,4 +22,20 @@ home: true
       </a>
       {% endfor %}
     </section>
+
+    {% assign news = site.data.news | sort: "date" | reverse %}
+    {% if news.size > 0 %}
+    <section class="home-news" aria-labelledby="home-news-title">
+      <h2 id="home-news-title" class="home-news-title">News</h2>
+      <ul class="home-news-list">
+        {% for n in news limit: 3 %}
+        {% assign ext = n.link | slice: 0, 4 %}
+        <li class="home-news-item">
+          <time class="home-news-date" datetime="{{ n.date | date: '%Y-%m-%d' }}">{{ n.date | date: "%-d %b %Y" }}</time>
+          <p class="home-news-text">{{ n.text }}{% if n.link %} <a href="{% if ext == 'http' %}{{ n.link }}{% else %}{{ n.link | relative_url }}{% endif %}"{% if ext == 'http' %} target="_blank" rel="noopener"{% endif %}>{{ n.link_label | default: "Read more" }}</a>{% endif %}</p>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
   </main>

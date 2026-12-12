@@ -1,0 +1,16 @@
+# Noticias de la portada. Se muestran las 3 más recientes por fecha.
+# Cada noticia:
+#   date: AAAA-MM-DD
+#   text: texto corto, una o dos frases
+#   link: opcional. Interno (/catalogue/...) o externo (https://...)
+#   link_label: opcional, texto del enlace (por defecto "Read more")
+
+- date: 2026-12-06
+  text: "Part one of our interview with Lydia Fortner and Rod Walker of The Shroud is out: The Shroudettes, the Tower District scene and the Wilson Theatre."
+  link: /catalogue/the-shroud/interview/part-one/
+  link_label: "Read the interview"
+
+- date: 2026-09-24
+  text: "LS-001 is our first release: The Shroud's Drowning Dreams, the 1992 cassette on vinyl for the first time, limited to 330 copies."
+  link: /catalogue/the-shroud/drowning-dreams/
+  link_label: "See the record"
