@@ -11,16 +11,15 @@ website: https://www.theshroud.com
 facebook: https://www.facebook.com/profile.php?id=100063900422140
 carousel:
   home:
-    # Preventa: para anunciarla, cambiar arte-ls001.jpg por arte-ls001-preorder.jpg (o la
-    # versión B, arte-ls001-preorder-b.jpg) en fixed y nolabel, y en exclude cambiar esa por
-    # arte-ls001.jpg (y al revés para volver atrás). El enlace a Bandcamp va solo (links).
-    fixed: [arte-ls001.jpg]
-    nolabel: [arte-ls001.jpg]   # el arte ya lleva su propia tipografía
-    exclude: [arte-ls001-preorder.jpg, arte-ls001-preorder-b.jpg, bandmrl.jpg, bandnmlr.jpg, lydbrickwall.jpg, lydhatnsring.jpg, lydrodmike.jpg]
+    # Preventa activa (arte-ls001-preorder-b.jpg). Al terminar: poner arte-ls001.jpg en fixed
+    # y nolabel, y en exclude cambiar arte-ls001.jpg por arte-ls001-preorder-b.jpg.
+    fixed: [arte-ls001-preorder-b.jpg]
+    nolabel: [arte-ls001-preorder-b.jpg]   # el arte ya lleva su propia tipografía
+    exclude: [arte-ls001.jpg, arte-ls001-preorder.jpg, bandmrl.jpg, bandnmlr.jpg, lydbrickwall.jpg, lydhatnsring.jpg, lydrodmike.jpg]
     random: 7
     links:                      # solo actúa cuando la imagen de preventa está en fixed
-      arte-ls001-preorder.jpg: https://lasacramental.bandcamp.com
-      arte-ls001-preorder-b.jpg: https://lasacramental.bandcamp.com
+      arte-ls001-preorder.jpg: https://lasacramental.bandcamp.com/album/drowning-dreams
+      arte-ls001-preorder-b.jpg: https://lasacramental.bandcamp.com/album/drowning-dreams
   band:
     exclude: [arte-ls001.jpg, arte-ls001-preorder.jpg, arte-ls001-preorder-b.jpg]   # arte de disco, no foto de banda
     random: 10

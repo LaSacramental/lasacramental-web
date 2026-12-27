@@ -39,8 +39,8 @@ tracklist:
   - pos: B3
     title: "Lover's Bones"
 
-# Pegar aquí el iframe de Bandcamp cuando exista la cuenta. Vacío = placeholder.
-bandcamp_embed: ""
+# Reproductor de Bandcamp (iframe). Vacío = placeholder.
+bandcamp_embed: '<iframe title="Drowning Dreams by The Shroud on Bandcamp" style="border: 0; width: 100%; height: 120px;" src="https://bandcamp.com/EmbeddedPlayer/album=3075350044/size=large/bgcol=333333/linkcol=0f91ff/tracklist=false/artwork=none/transparent=true/" seamless><a href="https://lasacramental.bandcamp.com/album/drowning-dreams">Drowning Dreams by the Shroud</a></iframe>'
 
 # Bloque de créditos legal (Cláusula 9.1): obligatorio, tal cual, sin parafrasear
 credits: "© 1992 The Shroud / ℗ 2026 La Sacramental / Artwork © 2026 The Shroud / Originally released on cassette in 1992 by Magpie Records / Licensed exclusively to La Sacramental for vinyl reissue."

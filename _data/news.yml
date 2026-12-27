@@ -5,6 +5,11 @@
 #   link: opcional. Interno (/catalogue/...) o externo (https://...)
 #   link_label: opcional, texto del enlace (por defecto "Read more")
 
+- date: 2026-12-27
+  text: "Pre-orders are now open for LS-001, The Shroud's Drowning Dreams: 180 gram dark blue vinyl in a gatefold sleeve, limited to 330 copies. Records ship around 1 March 2027."
+  link: https://lasacramental.bandcamp.com/album/drowning-dreams
+  link_label: "Pre-order on Bandcamp"
+
 - date: 2026-12-06
   text: "Part one of our interview with Lydia Fortner and Rod Walker of The Shroud is out: The Shroudettes, the Tower District scene and the Wilson Theatre."
   link: /catalogue/the-shroud/interview/part-one/
